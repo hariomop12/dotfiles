@@ -1,0 +1,141 @@
+# Core System
+base
+base-devel
+linux
+linux-firmware
+linux-headers
+amd-ucode
+
+# Hyprland WM
+hyprland
+hyprlock
+hypridle
+hyprpaper
+hyprpicker
+hyprshade
+uwsm
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+
+# Waybar & Widgets
+waybar
+swaync
+rofi
+rofi-emoji
+wlogout
+wofi
+
+# Terminal & Shell
+kitty
+zsh
+zoxide
+fzf
+fd
+ripgrep
+eza
+btop
+htop
+fastfetch
+figlet
+gum
+tty-clock
+yazi
+
+# Fonts
+noto-fonts
+noto-fonts-emoji
+ttf-jetbrains-mono-nerd
+ttf-firacode-nerd
+ttf-dejavu
+ttf-liberation
+otf-font-awesome
+
+# GTK & Themes
+nwg-look
+nwg-displays
+nwg-dock-hyprland
+gnome-themes-extra
+breeze
+qt6ct
+qt6-wayland
+
+# Apps
+google-chrome
+kitty
+keepassxc
+nautilus
+gnome-text-editor
+loupe
+mpv
+libreoffice-fresh
+mission-center
+pavucontrol
+postman-bin
+
+# Media & Audio
+pipewire-alsa
+pipewire-jack
+pipewire-pulse
+helvum
+alsa-utils
+alsa-plugins
+
+# Wallpaper
+waypaper
+imagemagick
+
+# Dev Tools
+git
+nodejs
+npm
+pnpm
+go
+docker
+docker-compose
+kubectl
+minikube
+postgresql
+python-pip
+python-pipx
+
+# System Utils
+networkmanager
+network-manager-applet
+nm-connection-editor
+bluez-utils
+blueman
+brightnessctl
+power-profiles-daemon
+polkit-gnome
+libinput-gestures
+touchegg
+cliphist
+wl-clipboard
+grimblast-git
+grim
+slurp
+inotify-tools
+jq
+wget
+aria2
+unzip
+tree
+inxi
+lshw
+sysbench
+zram-generator
+btrfs-progs
+efibootmgr
+iptables-nft
+iwd
+bind
+7zip
+speedtest-cli
+
+# AUR Helper
+paru
+
+# Misc
+flatpak
+python-pywalfox
+resvg
