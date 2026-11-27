@@ -8,6 +8,9 @@ case $- in
       *) return ;;
 esac
 
+# Marker: `echo $HARIOM_BASHRC_LOADED` should print 1 in a loaded shell
+export HARIOM_BASHRC_LOADED=1
+
 # --- HISTORY ---
 HISTCONTROL=ignoreboth
 HISTFILESIZE=50000
