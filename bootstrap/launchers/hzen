@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-. "$(dirname "$(readlink -f "$0")")/env.sh"
-APPRUN="${HARIOM_PREFIX}/opt/zen/squashfs-root/AppRun"
-if [ -x "$APPRUN" ]; then
-    exec "$APPRUN" "$@"
-fi
-exec "${HARIOM_PREFIX}/apps/zen.AppImage" "$@"

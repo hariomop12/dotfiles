@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-. "$(dirname "$(readlink -f "$0")")/env.sh"
-# Private socket (-L hariom) => no mixing with the host tmux server.
-exec "${HARIOM_PREFIX}/bin/tmux" \
-    -L hariom -f "${HARIOM_PREFIX}/config/tmux/tmux.conf" "$@"

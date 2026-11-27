@@ -1,6 +1,0 @@
-#!/usr/bin/env bash
-# Generic isolated runner: hyazi, hbtop, hncdu, hnvim, hfzf, hzoxide, hopencode
-. "$(dirname "$(readlink -f "$0")")/env.sh"
-name="${0##*/}"
-tool="${name#h}"
-exec "${HARIOM_PREFIX}/bin/${tool}" "$@"
