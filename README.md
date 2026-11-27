@@ -106,3 +106,57 @@ From `minimal/kitty.conf` (kitty calls a split a "window"):
 Everything in `~/.config/kitty/kitty.conf` and `~/.tmux.conf` is a symlink to
 this repo, so `git pull` updates your live setup. After pulling, press
 `ctrl+shift+f5` in kitty (or restart it) to pick up changes.
+
+## Isolated one-click environment (~/.hariom-env)
+
+A second, **fully isolated** profile for a fresh machine. It never touches the
+host setup: no `sudo`, no `apt install`, no edits to `~/.bashrc`, `~/.config`,
+`~/bin`, no desktop entries and no symlinks outside `~/.hariom-env`.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hariomop12/dotfiles/main/bootstrap/setup.sh | bash
+```
+
+What it installs (all inside `~/.hariom-env`):
+
+- kitty (official installer, `dest=$PREFIX launch=n`) + this repo's `minimal/kitty.conf`
+- opencode (official standalone Linux binary)
+- tmux (Ubuntu `.deb` **extracted**, not installed), yazi, ncdu, btop, neovim, fzf, zoxide
+- Zen Browser AppImage (checksum verified) + isolated profile via XDG dirs
+
+Launchers (host `kitty`, `tmux`, `bash` etc. stay exactly as they are):
+
+| Command | Purpose |
+| --- | --- |
+| `~/.hariom-env/bin/hcheck` | verify what got installed |
+| `~/.hariom-env/bin/hkitty` | kitty with isolated config |
+| `~/.hariom-env/bin/htmux` | tmux with private socket `-L hariom` + isolated config |
+| `~/.hariom-env/bin/hbash` | bash with `--rcfile` pointing at `bashrc-hariom` |
+| `~/.hariom-env/bin/hzen` | Zen Browser with isolated XDG dirs |
+| `~/.hariom-env/bin/hyazi`, `hbtop`, `hncdu`, `hnvim`, `hfzf`, `hzoxide`, `hopencode` | prefix binaries |
+| `eval "$(~/.hariom-env/bin/henv)"` | activate the isolated env in the current shell |
+
+Remove everything with one command (only `~/.hariom-env` is deleted):
+
+```bash
+~/.hariom-env/uninstall.sh           # interactive
+~/.hariom-env/uninstall.sh --yes     # scripted
+```
+
+Directory layout:
+
+```
+~/.hariom-env/
+├── bin/            # binaries + h* launchers
+├── config/         # isolated kitty/tmux/fzf configs (XDG_CONFIG_HOME)
+├── data/ cache/ state/
+├── apps/zen.AppImage
+├── opt/            # neovim, btop, yazi, tmux trees
+├── dotfiles/       # shallow clone of this repo
+├── log/setup.log
+└── uninstall.sh
+```
+
+Re-running `setup.sh` is refused while the prefix exists (no silent overwrite).
+Set `HARIOM_FORCE=1` when running `bootstrap/install.sh` directly to refresh
+binaries.

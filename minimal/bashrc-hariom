@@ -40,6 +40,7 @@ path_add() {
         *) PATH="$1:$PATH" ;;
     esac
 }
+[ -n "${HARIOM_PREFIX:-}" ] && path_add "$HARIOM_PREFIX/bin"
 path_add "$HOME/.local/bin"
 path_add "$HOME/.opencode/bin"
 [ -n "${BUN_INSTALL:-}" ] && path_add "$BUN_INSTALL/bin"
@@ -49,7 +50,10 @@ export PATH
 if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init bash)"
 fi
-for fzf_bindings in /usr/share/doc/fzf/examples/key-bindings.bash "$HOME/.fzf.bash"; do
+fzf_bindings_list=()
+[ -n "${HARIOM_PREFIX:-}" ] && fzf_bindings_list+=("${HARIOM_PREFIX}/config/fzf/key-bindings.bash")
+fzf_bindings_list+=(/usr/share/doc/fzf/examples/key-bindings.bash "$HOME/.fzf.bash")
+for fzf_bindings in "${fzf_bindings_list[@]}" "${fzf_bindings[@]}"; do
     [ -r "$fzf_bindings" ] && . "$fzf_bindings" && break
 done
 
@@ -66,7 +70,7 @@ alias glog='git log --oneline --graph --decorate -20'
 alias gp='git push'
 alias gl='git pull'
 alias y='yazi'
-alias dot='cd "$HOME/dotfiles"'
+alias dot='cd "${HARIOM_PREFIX:-$HOME}/dotfiles"'
 alias t='tmux'
 alias ta='tmux attach -t'
 alias tls='tmux list-sessions'

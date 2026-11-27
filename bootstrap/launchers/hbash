@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+. "$(dirname "$(readlink -f "$0")")/env.sh"
+# Isolated interactive bash: host ~/.bashrc is never read.
+exec bash --noprofile --rcfile "${HARIOM_PREFIX}/dotfiles/minimal/bashrc-hariom" -i "$@"

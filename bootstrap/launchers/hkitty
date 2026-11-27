@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+. "$(dirname "$(readlink -f "$0")")/env.sh"
+exec "${HARIOM_PREFIX}/kitty.app/bin/kitty" \
+    -c "${HARIOM_PREFIX}/config/kitty/kitty.conf" "$@"
