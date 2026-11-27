@@ -47,3 +47,27 @@ tmux reads `~/.tmux.conf` first; on tmux >= 3.2 it also accepts
 
 Re-running the installer is safe: it never deletes your files, it makes
 timestamped `.bak.*` copies before replacing anything.
+
+### Quick reference
+
+Load `bashrc-hariom` into the **current** shell (no new terminal needed):
+
+```bash
+source ~/.bashrc-hariom     # or just: rl   (alias defined in the file)
+```
+
+Kitty splits (kitty calls a split a "window"):
+
+| Key | Action |
+| --- | --- |
+| `ctrl+shift+s` | split side-by-side (vertical divider) |
+| `ctrl+shift+d` | split top/bottom (horizontal divider) |
+| `ctrl+alt+arrows` | move focus between panes |
+| `ctrl+shift+]` / `ctrl+shift+[` | next / previous pane |
+| `ctrl+shift+r` then arrows, `Enter` | resize pane interactively |
+| `ctrl+shift+w` | close pane |
+| `ctrl+shift+l` | cycle layouts |
+| `ctrl+shift+f5` | reload kitty.conf after editing |
+
+Everything in `~/.config/kitty/kitty.conf` and `~/.tmux.conf` is a symlink to
+this repo, so `git pull` updates your live setup.
