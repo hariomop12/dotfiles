@@ -71,9 +71,15 @@ alias gp='git push'
 alias gl='git pull'
 alias y='yazi'
 alias dot='cd "${HARIOM_PREFIX:-$HOME}/dotfiles"'
-alias t='tmux'
-alias ta='tmux attach -t'
-alias tls='tmux list-sessions'
+if [ -n "${HARIOM_PREFIX:-}" ] && [ -x "${HARIOM_PREFIX}/bin/htmux" ]; then
+    alias t='htmux'                    # isolated tmux (private socket)
+    alias ta='htmux attach -t'
+    alias tls='htmux list-sessions'
+else
+    alias t='tmux'
+    alias ta='tmux attach -t'
+    alias tls='tmux list-sessions'
+fi
 alias rl='source "${HARIOM_RCFILE:-$HOME/.bashrc-hariom}"'   # reload in the current shell
 
 # --- COLOR SUPPORT ---
