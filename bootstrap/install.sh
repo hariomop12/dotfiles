@@ -104,7 +104,8 @@ install_tar() {
 
 # Full extracted tree with a symlink into bin: install_tree NAME URL LINKNAME INNER_BIN
 install_tree() {
-    local name="$1" url="$2" link="$3" inner="$4" dest="${PREFIX}/opt/${name}"
+    local name="$1" url="$2" link="$3" inner="$4"
+    local dest="${PREFIX}/opt/${name}"
     if [ -x "${BIN}/${link}" ] && [ "$FORCE" != 1 ]; then log "$link already installed"; return 0; fi
     rm -rf "$dest"; mkdir -p "$dest"
     local archive="${PREFIX}/tmp/${name}.archive"

@@ -3,6 +3,7 @@
 #   eval "$(${HOME}/.hariom-env/bin/henv)"
 . "$(dirname "$(readlink -f "$0")")/env.sh"
 printf 'export HARIOM_PREFIX=%q\n' "$HARIOM_PREFIX"
+printf 'export HARIOM_RCFILE=%q\n' "$HARIOM_RCFILE"
 printf 'export PATH=%q\n' "$PATH"
 printf 'export XDG_CONFIG_HOME=%q\n' "$XDG_CONFIG_HOME"
 printf 'export XDG_DATA_HOME=%q\n' "$XDG_DATA_HOME"
