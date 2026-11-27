@@ -71,11 +71,11 @@ source ~/.bashrc-hariom     # after that, just: rl
 | `gp` | `git push` | push current branch |
 | `gl` | `git pull` | pull current branch |
 | `y` | `yazi` | file manager |
-| `dot` | `cd "$HOME/dotfiles"` | jump to this repo |
+| `dot` | `cd "${HARIOM_PREFIX:-$HOME}/dotfiles"` | jump to this repo (isolated env aware) |
 | `t` | `tmux` | start tmux |
 | `ta <name>` | `tmux attach -t <name>` | attach to a session |
 | `tls` | `tmux list-sessions` | list sessions |
-| `rl` | `source ~/.bashrc-hariom` | reload aliases in this shell |
+| `rl` | `source "${HARIOM_RCFILE:-$HOME/.bashrc-hariom}"` | reload aliases in this shell |
 
 Extras: `ls` and `grep` get `--color=auto` when `dircolors` is available;
 zoxide adds `z <dir>` when installed; fzf keybindings (`ctrl+r`, `ctrl+t`,
