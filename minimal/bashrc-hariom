@@ -1,0 +1,76 @@
+# bashrc-hariom — Hariom's interactive bash config
+# Sourced from ~/.bashrc (see marker "# hariom-dotfiles" there).
+# Repo: https://github.com/hariomop12/dotfiles
+
+# Non-interactive shells don't need any of this
+case $- in
+    *i*) ;;
+      *) return ;;
+esac
+
+# --- HISTORY ---
+HISTCONTROL=ignoreboth
+HISTFILESIZE=50000
+HISTSIZE=10000
+shopt -s histappend
+shopt -s checkwinsize
+
+# --- LOOK ---
+PS1='\[\e[1;32m\]\u\[\e[0m\]@\[\e[1;36m\]\h\[\e[0m\]:\[\e[1;34m\]\w\[\e[0m\]\$ '
+
+# --- ENV ---
+export EDITOR="${EDITOR:-nano}"
+export VISUAL="${VISUAL:-$EDITOR}"
+export TERM=xterm-256color
+export COLORTERM=truecolor
+
+# Skip the TERM override when already inside tmux (tmux sets tmux-256color)
+case "${TMUX:-}" in
+    '') : ;;
+    *)  export TERM=tmux-256color ;;
+esac
+
+# Add a directory to PATH only once
+path_add() {
+    case ":$PATH:" in
+        *":$1:"*) ;;
+        *) PATH="$1:$PATH" ;;
+    esac
+}
+path_add "$HOME/.local/bin"
+path_add "$HOME/.opencode/bin"
+[ -n "${BUN_INSTALL:-}" ] && path_add "$BUN_INSTALL/bin"
+export PATH
+
+# --- TOOLS (optional, loaded only when installed) ---
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init bash)"
+fi
+for fzf_bindings in /usr/share/doc/fzf/examples/key-bindings.bash "$HOME/.fzf.bash"; do
+    [ -r "$fzf_bindings" ] && . "$fzf_bindings" && break
+done
+
+# --- ALIASES ---
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias c='clear'
+alias h='history'
+alias gs='git status'
+alias ga='git add .'
+alias gc='git commit -m'
+alias glog='git log --oneline --graph --decorate -20'
+alias gp='git push'
+alias gl='git pull'
+alias y='yazi'
+alias dot='cd "$HOME/dotfiles"'
+alias t='tmux'
+alias ta='tmux attach -t'
+alias tls='tmux list-sessions'
+
+# --- COLOR SUPPORT ---
+if [ -x /usr/bin/dircolors ]; then
+    eval "$(dircolors -b)"
+    alias ls='ls --color=auto'
+    alias grep='grep --color=auto'
+fi
